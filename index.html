@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn HTML: Basic to Pro</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#17202e;--mut:#5b6676;--line:#dde2ea;--main:#0b6e6e;--on:#fff;--soft:#e3f2f1;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10151d;--card:#19212c;--ink:#e9edf3;--mut:#9fabbb;--line:#2e3947;--main:#5ccfc4;--on:#06201e;--soft:#173634;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Nirmala UI","Noto Sans Bengali",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 20px;background:var(--card);border-bottom:3px solid var(--main)}
+header b{font-size:20px;margin-right:auto}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr)}
+aside{padding:14px;border-right:1px solid var(--line)}
+input,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px}
+input{width:100%;padding:7px 10px}
+button{padding:7px 14px;cursor:pointer}
+nav h3{margin:16px 6px 4px;font-size:15px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px}
+nav button.on{background:var(--soft);font-weight:700}
+main{padding:20px;max-width:1150px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:16px}
+h1,h2{margin:0 0 8px;line-height:1.25}
+h2{font-size:18px}
+code,pre,textarea{font-family:Consolas,monospace}
+code{background:var(--soft);padding:1px 5px;border-radius:4px}
+pre{background:var(--soft);padding:10px;border-radius:6px;overflow:auto;white-space:pre-wrap}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+textarea,iframe{width:100%;height:320px;border-radius:6px}
+textarea{padding:10px;font-size:14px;resize:vertical}
+iframe{background:#fff;border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.go{background:var(--main);color:var(--on);border-color:var(--main)}
+ol{padding-left:22px}
+#err{height:320px;overflow:auto;border:2px solid #c0392b;border-radius:6px;padding:0 12px}
+#ex{margin:0;max-height:320px;font-size:14px}
+footer{text-align:center;border-top:1px solid var(--line);margin-top:24px}
+footer a{color:var(--main)}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+@media(max-width:800px){.wrap,.lab{grid-template-columns:minmax(0,1fr)}aside{border:0}nav{max-height:190px;overflow:auto}main{padding:12px}textarea,iframe{height:240px}}
+</style>
+</head>
+<body>
+<header><b>&lt;/&gt; Learn HTML</b><span id="count"></span><progress id="bar"></progress></header>
+<div class="wrap">
+<aside><input id="find" placeholder="Search lessons" aria-label="Search lessons"><nav id="nav"></nav></aside>
+<main>
+<section><h1 id="title"></h1><div id="text"></div></section>
+<section>
+<h2>উদাহরণ (কোড ও ফলাফল)</h2>
+<div class="lab"><pre id="ex"></pre><iframe id="exview" sandbox="allow-popups allow-popups-to-escape-sandbox" title="উদাহরণের ফলাফল"></iframe></div>
+</section>
+<section>
+<h2>প্র্যাকটিস: তোমাকে যা করতে হবে</h2>
+<ol id="tasks"></ol>
+<p>নিচের বক্সে কোড লিখে কাজগুলো করো, তারপর <b>Check my code</b> চাপো।</p>
+</section>
+<section>
+<h2>এবার নিজে চেষ্টা করো</h2>
+<div class="lab"><textarea id="code" spellcheck="false" aria-label="HTML code"></textarea><div><iframe id="view" sandbox="allow-popups allow-popups-to-escape-sandbox" title="Result"></iframe><div id="err" role="alert" hidden><p><b>⚠️ কোডে ভুল আছে, তাই ফলাফল দেখানো হচ্ছে না</b></p><p id="errmsg"></p><p>সঠিক গঠন:</p><pre id="fix"></pre></div></div></div>
+<div class="row"><button class="go" id="check">Check my code</button><button id="hint">Show answer</button><button id="reset">Reset</button><button id="down">Download my page</button></div>
+<p id="msg" role="status"></p>
+<pre id="ans" hidden></pre>
+</section>
+<section><h2>Quick quiz</h2><p id="q"></p><div class="row" id="opts"></div><p id="res" role="status"></p></section>
+<div class="row"><button id="prev">Previous</button><button class="go" id="next">Next lesson</button></div>
+<footer><p><b>Made by Shrihan Rudra Biswas</b><br>
+<a href="https://ruidra.github.io/Shrihan_Rudra_Biswas/#top" target="_blank" rel="noopener">Visit my website</a></p></footer>
+</main>
+</div>
+<script>
+// Lesson: [level, title, explanation, example, tasks [text, check, answer], quiz [question, right, wrong, wrong]]
+const L=[
+["Basic","Introduction","HTML gives a web page its structure. A tag like `<p>` opens an element and `</p>` closes it.","<p>Hello world</p>",
+[["Add a main heading",'h1:not(:empty)','<h1>My page</h1>'],["Add a second paragraph",'p+p','<p>I am learning HTML.</p>']],["HTML is used to","structure a page","store passwords","edit photos"]],
+["Basic","Page structure","`<!DOCTYPE html>` means modern HTML. `<head>` holds page information. `<body>` holds what you see.","<html>\n<head>\n\n</head>\n<body>\n  <p>Hi</p>\n</body>\n</html>",
+[["Add the doctype on the first line",/<!DOCTYPE html>/i,'<!DOCTYPE html>'],["Add a title inside head",'title:not(:empty)','<title>Home</title>']],["Where does the title go?","head","body","footer"]],
+["Basic","Headings and lines","`<h1>` to `<h6>` are headings. `<br>` breaks a line. `<hr>` draws a line.","<h1>My school</h1>",
+[["Add an h2",'h2:not(:empty)','<h2>Subjects</h2>'],["Add a horizontal line",'hr','<hr>']],["The most important heading is","h1","h6","head"]],
+["Basic","Text formatting","`<b>` bold, `<i>` italic, `<u>` underline, `<sub>` low text, `<sup>` high text.","<p>Water is H2O</p>",
+[["Make the 2 a subscript",'sub','<p>Water is H<sub>2</sub>O</p>'],["Write 5 squared",'sup','<p>5<sup>2</sup></p>']],["Which tag makes text italic?","i","b","u"]],
+["Basic","Comments and pre","`<!-- note -->` is hidden. `<pre>` keeps your spaces and new lines.","<p>Visible</p>",
+[["Write a comment",/<!--[\s\S]+?-->/,'<!-- my note -->'],["Add a pre block",'pre:not(:empty)','<pre>  *\n ***</pre>']],["Do comments show on the page?","No","Yes","Only in bold"]],
+["Media","Links","`<a href=\"address\">` makes a link. `target=\"_blank\"` opens a new tab.","<p>My links</p>",
+[["Add a link",'a[href]','<a href="https://example.com">Visit</a>'],["Make it open in a new tab",'a[target=_blank]','<a href="https://example.com" target="_blank">Visit</a>']],["Which attribute holds the address?","href","src","link"]],
+["Media","Images","`<img>` needs `src` (file address) and `alt` (description). It has no closing tag.","<p>My picture</p>",
+[["Add an image with alt text",'img[src][alt]','<img src="photo.jpg" alt="My photo">'],["Set its width",'img[width]','<img src="photo.jpg" alt="My photo" width="200">']],["alt is for","describing the image","resizing","linking"]],
+["Media","Video and iframe","`<video controls>` plays a video. `<iframe>` shows another page inside yours.","<p>Media</p>",
+[["Add a video with controls",'video[controls]','<video src="clip.mp4" controls></video>'],["Add an iframe",'iframe[src]','<iframe src="https://example.com"></iframe>']],["Which shows play buttons?","controls","buttons","play"]],
+["Layout","Lists","`<ul>` is a bullet list, `<ol>` a numbered list and `<li>` an item.","<h2>Fruits</h2>",
+[["Make a bullet list of 2 items",'ul>li+li','<ul><li>Mango</li><li>Apple</li></ul>'],["Make a numbered list",'ol>li','<ol><li>First</li></ol>']],["A numbered list uses","ol","ul","li only"]],
+["Layout","Tables","`<tr>` is a row, `<th>` a header cell and `<td>` a data cell. `colspan` joins columns.","<table border=\"1\">\n  <tr><th>Name</th><th>Roll</th></tr>\n</table>",
+[["Add a data row",'tr+tr td','<tr><td>Rima</td><td>12</td></tr>'],["Add a caption",'caption:not(:empty)','<caption>Students</caption>']],["A table row is","tr","td","th"]],
+["Layout","div, span, semantic","`<div>` is a block and `<span>` is inline. `<header>`, `<main>` and `<footer>` name the parts of a page.","<p>My blog</p>",
+[["Add a header and then a main",'header~main','<header><h1>Blog</h1></header>\n<main><p>Post</p></main>'],["Add a footer",'footer','<footer>Contact</footer>']],["Which one is inline?","span","div","main"]],
+["Pro","Forms","`<form>` collects data. The `type` of an `<input>` decides what it accepts.","<form>\n\n</form>",
+[["Add an email input",'form input[type=email]','<input type="email" placeholder="Email">'],["Add a submit button",'form [type=submit]','<button type="submit">Send</button>']],["Which hides typed letters?","password","text","email"]],
+["Pro","Choices","Radio picks one, checkbox picks many. `<select>` is a dropdown and `<textarea>` a big text box.","<form>\n\n</form>",
+[["Add a checkbox inside a label",'label input[type=checkbox]','<label><input type="checkbox"> Physics</label>'],["Add a dropdown with 2 options",'select>option+option','<select><option>Dhaka</option><option>Barisal</option></select>']],["To pick only one, use","radio","checkbox","textarea"]],
+["Pro","Class, id and style","An `id` is for one element, a `class` for many. CSS in `<style>` uses `#id` and `.class`.","<style>\n\n</style>\n<p>Style me</p>",
+[["Give the paragraph a class",'p[class]','<p class="note">Style me</p>'],["Color that class in style",/\.[\w-]+\s*\{[^}]*color\s*:\s*[^;}\s]/,'.note { color: teal; }']],["CSS selects a class with",".","#","@"]],
+["Pro","Final project","Build your own profile page. Use what you learned.","<!-- Start here -->\n",
+[["Header with a heading",'header h1','<header><h1>My name</h1></header>'],["An image with alt text",'img[alt]','<img src="me.jpg" alt="Me">'],["A list of skills",'ul li','<ul><li>HTML</li></ul>'],["A footer with a link",'footer a[href]','<footer><a href="https://example.com">Contact</a></footer>']],["A homepage is usually named","index.html","home.doc","main.txt"]]
+];
+// বাংলা: [ব্যাখ্যা, কাজ ১, কাজ ২, ...]
+const B=[
+["HTML দিয়ে ওয়েব পেজের কাঠামো (গঠন) বানানো হয়। `<p>` দিয়ে একটি অংশ শুরু হয় আর `</p>` দিয়ে শেষ হয়। এগুলোকে ট্যাগ বলে।","একটি বড় শিরোনাম (h1) যোগ করো","আরেকটি প্যারাগ্রাফ যোগ করো"],
+["`<!DOCTYPE html>` মানে এটি আধুনিক HTML। `<head>` অংশে পেজের তথ্য থাকে। `<body>` অংশে যা লেখো তা স্ক্রিনে দেখা যায়।","প্রথম লাইনে doctype লেখো","head এর ভেতরে title যোগ করো"],
+["`<h1>` থেকে `<h6>` হলো শিরোনাম, h1 সবচেয়ে বড়। `<br>` নতুন লাইনে নেয়। `<hr>` একটি সোজা দাগ টানে।","একটি h2 যোগ করো","একটি আড়াআড়ি দাগ (hr) যোগ করো"],
+["`<b>` লেখা মোটা করে, `<i>` বাঁকা করে, `<u>` নিচে দাগ দেয়। `<sub>` লেখা একটু নিচে আর `<sup>` একটু উপরে বসায়।","2 কে নিচে (subscript) বসাও","5 এর বর্গ লেখো"],
+["`<!-- নোট -->` হলো কমেন্ট, এটি পেজে দেখা যায় না। `<pre>` তোমার দেওয়া ফাঁকা জায়গা ও নতুন লাইন ঠিক রাখে।","একটি কমেন্ট লেখো","একটি pre অংশ যোগ করো"],
+["`<a href=\"ঠিকানা\">` দিয়ে লিংক বানানো হয়। `target=\"_blank\"` দিলে লিংক নতুন ট্যাবে খোলে।","একটি লিংক যোগ করো","লিংকটি যেন নতুন ট্যাবে খোলে"],
+["`<img>` দিয়ে ছবি দেখানো হয়। `src` হলো ছবির ঠিকানা আর `alt` হলো ছবির বর্ণনা। এর কোনো বন্ধ করার ট্যাগ নেই।","alt সহ একটি ছবি যোগ করো","ছবির প্রস্থ (width) ঠিক করো"],
+["`<video controls>` দিয়ে ভিডিও চালানো হয়। `<iframe>` দিয়ে তোমার পেজের ভেতরে আরেকটি পেজ দেখানো যায়।","controls সহ একটি ভিডিও যোগ করো","একটি iframe যোগ করো"],
+["`<ul>` দিয়ে ফোঁটা (বুলেট) তালিকা, আর `<ol>` দিয়ে নম্বর দেওয়া তালিকা হয়। প্রতিটি জিনিস `<li>` এর ভেতরে থাকে।","২টি জিনিসের বুলেট তালিকা বানাও","একটি নম্বর দেওয়া তালিকা বানাও"],
+["টেবিলে `<tr>` হলো সারি, `<th>` হলো শিরোনামের ঘর আর `<td>` হলো তথ্যের ঘর। `colspan` কয়েকটি কলাম জোড়া দেয়।","তথ্যের একটি সারি যোগ করো","টেবিলের নাম (caption) দাও"],
+["`<div>` পুরো প্রস্থ জুড়ে থাকে, `<span>` শুধু লেখার অংশটুকু নেয়। `<header>`, `<main>`, `<footer>` পেজের উপরের, মাঝের ও নিচের অংশ বোঝায়।","প্রথমে header, তারপর main যোগ করো","একটি footer যোগ করো"],
+["`<form>` দিয়ে ব্যবহারকারীর কাছ থেকে তথ্য নেওয়া হয়। `<input>` এর `type` ঠিক করে সেখানে কী ধরনের তথ্য লেখা যাবে।","একটি ইমেইল ইনপুট যোগ করো","একটি submit বাটন যোগ করো"],
+["radio দিয়ে একটি আর checkbox দিয়ে অনেকগুলো বেছে নেওয়া যায়। `<select>` হলো ড্রপডাউন আর `<textarea>` হলো বড় লেখার বক্স।","label এর ভেতরে একটি checkbox দাও","২টি অপশনের ড্রপডাউন বানাও"],
+["`id` একটি মাত্র জিনিসের নাম, আর `class` অনেক জিনিসে দেওয়া যায়। `<style>` এর ভেতরে id এর জন্য `#` আর class এর জন্য `.` লেখা হয়।","প্যারাগ্রাফে একটি class দাও","style এ সেই class এর রং দাও"],
+["এবার যা শিখেছ তা দিয়ে নিজের প্রোফাইল পেজ বানাও।","header এর ভেতরে শিরোনাম দাও","alt সহ একটি ছবি দাও","দক্ষতার একটি তালিকা দাও","লিংক সহ একটি footer দাও"]
+];
+// প্রতিটি লেসনের উদাহরণ
+const E=[
+`<h1>আমার পেজ</h1>   <!-- বড় শিরোনাম -->
+<p>আমি HTML শিখছি।</p>   <!-- প্যারাগ্রাফ -->`,
+`<!DOCTYPE html>   <!-- আধুনিক HTML -->
+<html>
+<head>
+  <title>আমার স্কুল</title>   <!-- ট্যাবে দেখা যায় -->
+</head>
+<body>
+  <p>এই লেখা স্ক্রিনে দেখা যায়।</p>
+</body>
+</html>`,
+`<h1>সবচেয়ে বড়</h1>
+<h3>মাঝারি</h3>
+<h6>সবচেয়ে ছোট</h6>
+<hr>   <!-- দাগ -->
+<p>প্রথম লাইন<br>দ্বিতীয় লাইন</p>`,
+`<p><b>মোটা</b>, <i>বাঁকা</i>, <u>দাগ দেওয়া</u></p>
+<p>পানি: H<sub>2</sub>O</p>   <!-- 2 নিচে -->
+<p>বর্গ: a<sup>2</sup></p>   <!-- 2 উপরে -->`,
+`<!-- এই লেখা পেজে দেখা যাবে না -->
+<pre>
+    *
+   ***
+  *****
+</pre>`,
+`<a href="https://www.youtube.com">YouTube</a>
+<br>
+<!-- নতুন ট্যাবে খুলবে -->
+<a href="https://www.google.com" target="_blank">Google</a>`,
+`<!-- src = ছবি, alt = বর্ণনা, width = প্রস্থ -->
+<img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><circle cx='50' cy='50' r='45' fill='orange'/></svg>" alt="কমলা গোল" width="120">`,
+`<!-- src তে তোমার ভিডিও ফাইলের নাম দাও -->
+<video src="my-video.mp4" controls width="250"></video>
+<br>
+<!-- পেজের ভেতরে আরেকটি পেজ -->
+<iframe srcdoc="<h3>ভেতরের পেজ</h3>" width="250" height="90"></iframe>`,
+`<ul>   <!-- বুলেট তালিকা -->
+  <li>আম</li>
+  <li>কলা</li>
+</ul>
+<ol>   <!-- নম্বর তালিকা -->
+  <li>ঘুম থেকে ওঠা</li>
+  <li>পড়তে বসা</li>
+</ol>`,
+`<table border="1">
+  <caption>ছাত্রদের তালিকা</caption>
+  <tr><th>নাম</th><th>রোল</th></tr>
+  <tr><td>রিমা</td><td>১২</td></tr>
+  <tr><td colspan="2">২টি কলাম জোড়া</td></tr>
+</table>`,
+`<header><h2>উপরের অংশ</h2></header>
+<main>
+  <div style="background:khaki">div পুরো প্রস্থ নেয়</div>
+  <p>আমি <span style="color:green">সবুজ</span> ভালোবাসি।</p>
+</main>
+<footer>নিচের অংশ</footer>`,
+`<form>
+  নাম: <input type="text"><br>
+  ইমেইল: <input type="email"><br>
+  পাসওয়ার্ড: <input type="password"><br>
+  <button type="submit">পাঠাও</button>
+</form>`,
+`<!-- radio: একটি বেছে নাও -->
+<label><input type="radio" name="c"> একাদশ</label>
+<label><input type="radio" name="c"> দ্বাদশ</label><br>
+<!-- checkbox: অনেকগুলো -->
+<label><input type="checkbox"> পদার্থ</label><br>
+<select><option>ঢাকা</option><option>বরিশাল</option></select><br>
+<textarea placeholder="মতামত লেখো"></textarea>`,
+`<style>
+  #top { color: red; }     /* id এর জন্য # */
+  .note { color: teal; }   /* class এর জন্য . */
+</style>
+<p id="top">আমি লাল</p>
+<p class="note">আমি সবুজাভ</p>
+<p class="note">আমিও</p>`,
+`<header><h1>আমার প্রোফাইল</h1></header>
+<p>আমি একজন HTML শিক্ষার্থী।</p>
+<ul><li>HTML</li><li>ক্রিকেট</li></ul>
+<footer><a href="https://example.com">যোগাযোগ</a></footer>`
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+let S={at:0,done:[],code:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("learnhtml")))}catch(e){}
+const save=()=>{try{localStorage.setItem("learnhtml",JSON.stringify(S))}catch(e){}};
+// কোডের ভুল ধরা
+const VOID="area base br col embed hr img input link meta source track wbr".split(" ");
+const TAGS="html head title body style script h1 h2 h3 h4 h5 h6 p b i u s small big sub sup pre a video audio iframe ul ol li table caption thead tbody tfoot tr th td div span header main footer section article aside nav form label button select option textarea strong em mark code blockquote q cite abbr font center figure figcaption fieldset legend dl dt dd address canvas svg circle rect".split(" ").concat(VOID);
+const PARENT={li:["ul","ol"],tr:["table","thead","tbody","tfoot"],td:["tr"],th:["tr"],option:["select"],caption:["table"]};
+const SAMPLE={a:'<a href="ঠিকানা">লিংকের নাম</a>',img:'<img src="ছবি.jpg" alt="ছবির বর্ণনা">',ul:'<ul>\n  <li>আম</li>\n</ul>',ol:'<ol>\n  <li>প্রথম</li>\n</ol>',li:'<ul>\n  <li>আম</li>\n</ul>',table:'<table>\n  <tr>\n    <td>তথ্য</td>\n  </tr>\n</table>',tr:'<tr>\n  <td>তথ্য</td>\n</tr>',select:'<select>\n  <option>ঢাকা</option>\n</select>'};
+const sample=t=>SAMPLE[t]||(VOID.includes(t)?"<"+t+">":"<"+t+">তোমার লেখা</"+t+">");
+function findError(c){
+  const st=[];
+  const bad=(i,msg,fix)=>({line:c.slice(0,i).split("\n").length,msg,fix});
+  let i=0;
+  while((i=c.indexOf("<",i))>=0){
+    if(c.startsWith("<!--",i)){const e=c.indexOf("-->",i+4);if(e<0)return bad(i,"কমেন্ট বন্ধ করা হয়নি।","<!-- তোমার নোট -->");i=e+3;continue}
+    if(c[i+1]==="!"){const e=c.indexOf(">",i);if(e<0)return bad(i,"> চিহ্ন বাদ পড়েছে।","<!DOCTYPE html>");i=e+1;continue}
+    const m=c.slice(i).match(/^<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^"'<>])*)>/);
+    if(!m){
+      const n=c.slice(i).match(/^<\/?([a-zA-Z][a-zA-Z0-9]*)|^<\s*\/?\s*([a-zA-Z][a-zA-Z0-9]*)\s*>/);
+      if(n){const t=(n[1]||n[2]).toLowerCase();return bad(i,`<${t}> ট্যাগটি ঠিকমতো লেখা হয়নি। > বা " চিহ্ন বাদ পড়েছে, অথবা বাড়তি ফাঁকা আছে।`,sample(t))}
+      i++;continue;
+    }
+    const t=m[2].toLowerCase(),top=st[st.length-1];
+    if(!TAGS.includes(t))return bad(i,`<${t}> নামে কোনো ট্যাগ নেই। বানান দেখো।`,"<h1>শিরোনাম</h1>\n<p>লেখা</p>");
+    if(!m[1]){
+      if(m[3].replace(/\s+[^\s"'=\/]+(\s*=\s*("[^"]*"|'[^']*'|[^\s"']+))?/g,"").replace(/[\s\/]/g,""))return bad(i,`<${t}> এর ভেতরে " চিহ্ন বা ফাঁকা (space) ঠিক নেই।`,SAMPLE[t]||`<${t} class="নাম">`+(VOID.includes(t)?"":`লেখা</${t}>`));
+      const cell=x=>x==="td"||x==="th";
+      if(top&&((top.t===t&&["li","p","tr","option"].includes(t))||(cell(top.t)&&cell(t))))return bad(top.i,`আগের <${top.t}> বন্ধ না করেই নতুন <${t}> খুলেছ।`,sample(top.t));
+      if(PARENT[t]&&!(top&&PARENT[t].includes(top.t)))return bad(i,`<${t}> অবশ্যই <${PARENT[t][0]}> এর ভেতরে থাকবে।`,sample(PARENT[t][0]));
+      if(!VOID.includes(t)&&!m[3].endsWith("/")){
+        st.push({t,i});
+        if(["style","script","textarea","title"].includes(t)){
+          const e=c.toLowerCase().indexOf("</"+t,i+m[0].length);
+          if(e<0)return bad(i,`</${t}> দেওয়া হয়নি।`,sample(t));
+          i=e;continue;
+        }
+      }
+    }else{
+      if(VOID.includes(t))return bad(i,`<${t}> এর কোনো ক্লোজিং ট্যাগ হয় না।`,sample(t));
+      if(!top)return bad(i,`</${t}> আছে, কিন্তু আগে <${t}> খোলা হয়নি।`,sample(t));
+      if(top.t!==t){
+        if(st.some(x=>x.t===t))return bad(top.i,`</${t}> লেখার আগে </${top.t}> দিয়ে ভেতরের ট্যাগ বন্ধ করো।`,sample(top.t));
+        return bad(i,`<${top.t}> খুলে </${t}> দিয়ে বন্ধ করেছ। দুটোর নাম একই হতে হবে।`,sample(top.t));
+      }
+      st.pop();
+    }
+    i+=m[0].length;
+  }
+  const o=st[st.length-1];
+  return o?bad(o.i,`<${o.t}> এর ক্লোজিং ট্যাগ </${o.t}> দেওয়া হয়নি।`,sample(o.t)):null;
+}
+let T;
+function run(){
+  const c=$("code").value,e=findError(c);
+  $("view").hidden=!!e;$("err").hidden=!e;
+  $("view").srcdoc=e?"":c+"<base target=_blank>";
+  if(e){$("errmsg").textContent=`লাইন ${e.line}: ${e.msg}`;$("fix").textContent=e.fix}
+}
+function menu(){
+  const f=$("find").value.toLowerCase();let h="",last="";
+  L.forEach((l,n)=>{if(!l[1].toLowerCase().includes(f))return;if(l[0]!==last)h+="<h3>"+(last=l[0])+"</h3>";h+=`<button data-n="${n}" class="${n===S.at?"on":""}">${S.done.includes(n)?"✅ ":""}${l[1]}</button>`});
+  $("nav").innerHTML=h||"<p>No lesson found. Try another word.</p>";
+  $("bar").max=L.length;$("bar").value=S.done.length;$("count").textContent=S.done.length+" of "+L.length+" completed";
+}
+function marks(check){
+  const c=$("code").value,d=new DOMParser().parseFromString(c,"text/html");let all=true;
+  $("tasks").innerHTML=L[S.at][4].map(([t,k],i)=>{const ok=check&&(k instanceof RegExp?k.test(c):!!d.querySelector(k));all=all&&ok;return "<li>"+esc(B[S.at][i+1])+(ok?" ✅":"")+"</li>"}).join("");
+  return all;
+}
+function show(n){
+  S.at=n;save();
+  const [,title,text,example,tasks,quiz]=L[n];
+  $("title").textContent=title;
+  $("text").innerHTML='<p lang="bn">'+fmt(B[n][0])+'</p><details><summary>English</summary><p>'+fmt(text)+"</p></details>";
+  $("code").value=S.code[n]??example;
+  $("ex").textContent=E[n];$("exview").srcdoc=E[n]+"<base target=_blank>";
+  $("ans").hidden=true;$("ans").textContent="উত্তর (কোডের সঠিক জায়গায় বসাও):\n"+tasks.map((t,i)=>(i+1)+") "+t[2]).join("\n");
+  $("msg").textContent=$("res").textContent="";
+  $("q").textContent=quiz[0];$("opts").innerHTML="";
+  const a=quiz.slice(1),r=n%3;
+  [...a.slice(r),...a.slice(0,r)].forEach(o=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>$("res").textContent=o===quiz[1]?"✅ সঠিক!":"❌ আবার চেষ্টা করো।";$("opts").append(b)});
+  $("prev").disabled=!n;$("next").disabled=n===L.length-1;
+  marks(false);run();menu();scrollTo(0,0);
+}
+$("code").oninput=()=>{S.code[S.at]=$("code").value;save();clearTimeout(T);T=setTimeout(run,700)};
+$("check").onclick=()=>{
+  run();
+  if(findError($("code").value)){marks(false);$("msg").textContent="আগে কোডের ভুল ঠিক করো।";return}
+  const ok=marks(true);
+  $("msg").textContent=ok?"দারুণ! সব কাজ হয়ে গেছে।":"যে কাজগুলোতে ✅ নেই সেগুলো শেষ করে আবার চেক করো।";
+  if(ok&&!S.done.includes(S.at)){S.done.push(S.at);save();menu()}
+};
+$("hint").onclick=()=>$("ans").hidden=!$("ans").hidden;
+$("reset").onclick=()=>{delete S.code[S.at];show(S.at)};
+$("down").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+$("code").value],{type:"text/html"}));a.download="my-page.html";a.click()};
+$("prev").onclick=()=>show(S.at-1);
+$("next").onclick=()=>show(S.at+1);
+$("find").oninput=menu;
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b)show(+b.dataset.n)};
+show(Math.min(S.at,L.length-1));
+</script>
+</body>
+</html>
